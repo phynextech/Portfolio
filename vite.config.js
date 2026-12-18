@@ -7,5 +7,9 @@ export default defineConfig({
   server: {
     port: 6000,
   },
+  preview: {
+    port: 4173,
+    strictPort: true,
+  },
 })
 

@@ -1,0 +1,17 @@
+{
+  "name": "PHYNEX — Apps, Web & AI Products",
+  "short_name": "PHYNEX",
+  "description": "Personal tech brand by Prem M building mobile apps, web platforms, and privacy-first AI products.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070911",
+  "theme_color": "#6366f1",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

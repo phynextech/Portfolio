@@ -1,16 +1,99 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
-    <!-- Meta Tags -->
-    <title>Prem M | Full Stack Developer & Founder of Phynex</title>
-    <meta name="description" content="Portfolio of Prem M — Full Stack Developer, AI Engineer, and Founder of Phynex tech brand." />
-    
-    <!-- MDI Icons -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@mdi/font@7.2.96/css/materialdesignicons.min.css">
+    <meta name="theme-color" content="#070911" />
+
+    <!-- Primary SEO -->
+    <title>PHYNEX — Mobile Apps, Web Platforms &amp; AI Products</title>
+    <meta
+      name="description"
+      content="PHYNEX is a personal tech brand by Prem M building Android apps on Google Play, real-time web platforms, and privacy-first AI products."
+    />
+    <link rel="canonical" href="https://phynex.in/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PHYNEX" />
+    <meta property="og:title" content="PHYNEX — Mobile Apps, Web Platforms &amp; AI Products" />
+    <meta
+      property="og:description"
+      content="PHYNEX is a personal tech brand by Prem M building Android apps on Google Play, real-time web platforms, and privacy-first AI products."
+    />
+    <meta property="og:url" content="https://phynex.in/" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="PHYNEX — Mobile Apps, Web Platforms &amp; AI Products" />
+    <meta
+      name="twitter:description"
+      content="PHYNEX is a personal tech brand by Prem M building Android apps on Google Play, real-time web platforms, and privacy-first AI products."
+    />
+
+    <!-- Favicon & Manifest -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Fonts: Space Grotesk (Display) + Inter (Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    />
+
+    <!-- Prevent theme flash before React mounts -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('phynex-theme');
+          var theme =
+            saved === 'light' || saved === 'dark'
+              ? saved
+              : window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches
+                ? 'light'
+                : 'dark';
+          document.documentElement.setAttribute('data-theme', theme);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'light' ? '#f8fafc' : '#070911');
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Structured Data (Organization + Founder) -->
+    <script type="application/ld+json" data-route-jsonld="true">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "PHYNEX",
+        "url": "https://phynex.in/",
+        "email": "phynex.tech@gmail.com",
+        "description": "Personal tech brand by Prem M building mobile apps, web platforms, and privacy-first AI products.",
+        "founder": {
+          "@type": "Person",
+          "name": "Prem M",
+          "url": "https://phynex.in/about-me",
+          "sameAs": ["https://www.linkedin.com/in/prem-05m/"]
+        }
+      }
+    </script>
+
+    <!--
+      Analytics Placeholder (uncomment and replace ID/domain when ready):
+      Plausible:
+      <script defer data-domain="phynex.in" src="https://plausible.io/js/script.js"></script>
+
+      Google Analytics (GA4):
+      <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+      <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-XXXXXXXXXX');
+      </script>
+    -->
   </head>
   <body>
     <div id="root"></div>

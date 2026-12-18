@@ -1,0 +1,379 @@
+/* src/components/shared/DeviceMockup.module.css */
+.frameWrap {
+  width: 100%;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  padding: 14px;
+  min-height: 205px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.browserWindow {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-base);
+  overflow: hidden;
+}
+
+.browserBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border-subtle);
+  background: var(--bg-subtle);
+}
+
+.trafficLights {
+  display: flex;
+  gap: 5px;
+}
+
+.trafficLights span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border-strong);
+}
+
+.urlBar {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.barIcon {
+  color: var(--accent-text);
+  flex-shrink: 0;
+}
+
+.splitPreview {
+  display: grid;
+  grid-template-columns: 1fr 94px;
+  gap: 10px;
+  padding: 12px;
+  align-items: stretch;
+}
+
+@media (max-width: 440px) {
+  .splitPreview {
+    grid-template-columns: 1fr;
+  }
+}
+
+.desktopPane {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dockedPhone {
+  border: 1.5px solid var(--accent-border);
+  border-radius: 12px;
+  padding: 8px;
+  background: var(--accent-soft);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.dockedPill {
+  width: 24px;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--border-strong);
+}
+
+.syncDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--success-text);
+  box-shadow: 0 0 0 4px var(--success-bg);
+}
+
+.dockedLabel {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.mockBadge {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.mockTitle {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.mockLines {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.mockLines li::before {
+  content: '› ';
+  color: var(--accent-text);
+  font-weight: 700;
+}
+
+/* Mobile Player Mockup */
+.phoneBezel {
+  width: 100%;
+  max-width: 280px;
+  border-radius: 18px;
+  border: 2px solid var(--border-strong);
+  background: var(--bg-base);
+  padding: 10px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.phoneNotch {
+  width: 44px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--border-strong);
+  margin: 0 auto 2px;
+}
+
+.phoneTopBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.miniPlayBtn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.lyricList {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.lyricRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  padding: 6px 8px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-size: 0.74rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.lyricRow:hover {
+  border-color: var(--border-strong);
+}
+
+.lyricActive {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.lyricTime {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--accent-text);
+  flex-shrink: 0;
+}
+
+.lyricText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.progressTrack {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent-grad);
+  transition: width 0.25s ease;
+}
+
+/* AI Chat Mockup */
+.aiBody {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.aiHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.aiIcons {
+  display: flex;
+  gap: 8px;
+  color: var(--text-muted);
+}
+
+.chatBubbleUser {
+  align-self: flex-end;
+  max-width: 85%;
+  padding: 7px 10px;
+  border-radius: 10px 10px 2px 10px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  font-size: 0.74rem;
+  color: var(--text-primary);
+}
+
+.chatBubbleAi {
+  align-self: flex-start;
+  max-width: 90%;
+  padding: 7px 10px;
+  border-radius: 10px 10px 10px 2px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+}
+
+/* Commerce & Browser Mockup */
+.commerceBody {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.filterPills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.filterPills span {
+  font-size: 0.7rem;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+}
+
+.filterActive {
+  background: var(--accent-soft);
+  border-color: var(--accent-border) !important;
+  color: var(--accent-text) !important;
+  font-weight: 600;
+}
+
+.miniGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.miniTile {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.73rem;
+  color: var(--text-secondary);
+}
+
+.tileDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Studio Waveform Mockup */
+.waveformRow {
+  height: 44px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 5px;
+}
+
+.waveBar {
+  flex: 1;
+  border-radius: 3px;
+  background: var(--accent-grad);
+  min-height: 8px;
+}
+
+.lrcPreview {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  font-size: 0.74rem;
+  color: var(--text-primary);
+}
+
+.lrcPreview code {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--accent-text);
+  font-weight: 700;
+}
