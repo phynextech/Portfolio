@@ -39,32 +39,51 @@ export default function AboutMePage() {
     title: 'Prem M — Full-Stack & Android Developer | AI & ML Student',
     description:
       'Personal portfolio of Prem M — BSc CS (AI & ML) student at Takshashila University, Full-Stack & Android developer, AI enthusiast, and founder of PHYNEX.',
+    keywords:
+      'Prem M, Prem M portfolio, phynex.in/about-me, Takshashila University, BSc CS AI ML, Android Developer, Full Stack Developer, PHYNEX founder, Tindivanam',
     canonical: 'https://phynex.in/about-me',
     ogType: 'profile',
     jsonLd: {
       '@context': 'https://schema.org',
-      '@type': 'Person',
-      name: profile.name,
-      url: 'https://phynex.in/about-me',
-      jobTitle: 'Full-Stack & Android Developer',
-      description: profile.headline,
-      email: profile.links.email,
-      address: {
-        '@type': 'PostalAddress',
-        addressLocality: 'Tindivanam',
-        addressRegion: 'Tamil Nadu',
-        addressCountry: 'IN',
-      },
-      alumniOf: {
-        '@type': 'CollegeOrUniversity',
-        name: 'Takshashila University',
-      },
-      founder: {
-        '@type': 'Organization',
-        name: 'PHYNEX',
-        url: 'https://phynex.in/',
-      },
-      sameAs: [profile.links.linkedin],
+      '@graph': [
+        {
+          '@type': 'ProfilePage',
+          url: 'https://phynex.in/about-me',
+          mainEntity: { '@id': 'https://phynex.in/about-me#person' },
+        },
+        {
+          '@type': 'Person',
+          '@id': 'https://phynex.in/about-me#person',
+          name: profile.name,
+          url: 'https://phynex.in/about-me',
+          jobTitle: 'Full-Stack & Android Developer',
+          description: profile.headline,
+          email: profile.links.email,
+          address: {
+            '@type': 'PostalAddress',
+            addressLocality: 'Tindivanam',
+            addressRegion: 'Tamil Nadu',
+            addressCountry: 'IN',
+          },
+          alumniOf: {
+            '@type': 'CollegeOrUniversity',
+            name: 'Takshashila University',
+          },
+          founder: {
+            '@type': 'Organization',
+            name: 'PHYNEX',
+            url: 'https://phynex.in/',
+          },
+          sameAs: [profile.links.linkedin, profile.links.playStore],
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'PHYNEX', item: 'https://phynex.in/' },
+            { '@type': 'ListItem', position: 2, name: 'About Me — Prem M', item: 'https://phynex.in/about-me' },
+          ],
+        },
+      ],
     },
   });
 

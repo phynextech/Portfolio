@@ -9,6 +9,7 @@ export default function NotFoundPage() {
     title: '404 — Page Not Found | PHYNEX',
     description: 'The requested page could not be found on phynex.in.',
     canonical: 'https://phynex.in/404',
+    robots: 'noindex, follow',
   });
 
   return (

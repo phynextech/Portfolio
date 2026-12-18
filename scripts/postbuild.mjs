@@ -1,6 +1,6 @@
 // scripts/postbuild.mjs
 // Generates route-specific static HTML shells in dist/ for SEO crawlers and GitHub Pages / static hosts:
-// - dist/about-me/index.html with Prem M title, description, canonical, OG tags, and Person JSON-LD
+// - dist/about-me/index.html with Prem M title, description, canonical, OG tags, and Person/Breadcrumb JSON-LD
 // - dist/404.html fallback for client-side routing
 
 import fs from 'node:fs';
@@ -19,31 +19,53 @@ const baseHtml = fs.readFileSync(indexHtmlPath, 'utf8');
 const aboutTitle = 'Prem M — Full-Stack &amp; Android Developer | AI &amp; ML Student';
 const aboutDesc =
   'Personal portfolio of Prem M — BSc CS (AI &amp; ML) student at Takshashila University, Full-Stack &amp; Android developer, AI enthusiast, and founder of PHYNEX.';
+const aboutKeywords =
+  'Prem M, Prem M portfolio, phynex.in/about-me, Takshashila University, BSc CS AI ML, Android Developer, Full Stack Developer, PHYNEX founder, Tindivanam';
 const aboutUrl = 'https://phynex.in/about-me';
 const aboutJsonLd = JSON.stringify({
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Prem M',
-  url: aboutUrl,
-  jobTitle: 'Full-Stack & Android Developer',
-  description: 'BSc CS (AI & ML) student | Full-stack & Android developer | AI enthusiast',
-  email: 'prem005m@gmail.com',
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Tindivanam',
-    addressRegion: 'Tamil Nadu',
-    addressCountry: 'IN',
-  },
-  alumniOf: {
-    '@type': 'CollegeOrUniversity',
-    name: 'Takshashila University',
-  },
-  founder: {
-    '@type': 'Organization',
-    name: 'PHYNEX',
-    url: 'https://phynex.in/',
-  },
-  sameAs: ['https://www.linkedin.com/in/prem-05m/'],
+  '@graph': [
+    {
+      '@type': 'ProfilePage',
+      url: aboutUrl,
+      mainEntity: { '@id': 'https://phynex.in/about-me#person' },
+    },
+    {
+      '@type': 'Person',
+      '@id': 'https://phynex.in/about-me#person',
+      name: 'Prem M',
+      url: aboutUrl,
+      jobTitle: 'Full-Stack & Android Developer',
+      description: 'BSc CS (AI & ML) student | Full-stack & Android developer | AI enthusiast',
+      email: 'prem005m@gmail.com',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Tindivanam',
+        addressRegion: 'Tamil Nadu',
+        addressCountry: 'IN',
+      },
+      alumniOf: {
+        '@type': 'CollegeOrUniversity',
+        name: 'Takshashila University',
+      },
+      founder: {
+        '@type': 'Organization',
+        name: 'PHYNEX',
+        url: 'https://phynex.in/',
+      },
+      sameAs: [
+        'https://www.linkedin.com/in/prem-05m/',
+        'https://play.google.com/store/apps/developer?id=Phynex',
+      ],
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'PHYNEX', item: 'https://phynex.in/' },
+        { '@type': 'ListItem', position: 2, name: 'About Me — Prem M', item: aboutUrl },
+      ],
+    },
+  ],
 });
 
 let aboutHtml = baseHtml
@@ -51,6 +73,10 @@ let aboutHtml = baseHtml
   .replace(
     /<meta\s+name="description"[\s\S]*?\/>/,
     `<meta name="description" content="${aboutDesc}" />`
+  )
+  .replace(
+    /<meta\s+name="keywords"[\s\S]*?\/>/,
+    `<meta name="keywords" content="${aboutKeywords}" />`
   )
   .replace(
     /<link\s+rel="canonical"[\s\S]*?\/>/,

@@ -1,23 +1,35 @@
 // src/components/shared/ContactSection.jsx
 import { useState } from 'react';
 import { Mail, MapPin, Copy, Check, Send, ExternalLink, AlertCircle } from 'lucide-react';
-import { LinkedInIcon } from '../icons/TechIcons';
 import { profile, contactConfig } from '../../data/profile';
 import { brandInfo } from '../../data/projects';
+import { LinkedInIcon } from '../icons/TechIcons';
 import SectionHeader from './SectionHeader';
 import styles from './ContactSection.module.css';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const TOPIC_OPTIONS = [
+  'Product / Project Inquiry',
+  'Full-Stack / Android Role',
+  'AI / Research Collaboration',
+  'General Message',
+  'Custom',
+];
 
 function isConfiguredUrl(val) {
   return Boolean(val && !val.startsWith('[') && (val.startsWith('http') || val.startsWith('/')));
 }
 
 export default function ContactSection({ variant = 'brand' }) {
+  const isBrand = variant === 'brand';
+  const activeEmail = isBrand ? brandInfo.links.email : profile.links.email;
+
   const [form, setForm] = useState({
     name: '',
     email: '',
-    subject: variant === 'brand' ? 'Product / Project Inquiry' : 'Opportunity / Collaboration',
+    subject: isBrand ? 'Product / Project Inquiry' : 'Full-Stack / Android Role',
+    customTopic: '',
     message: '',
     website: '', // Honeypot field
   });
@@ -25,10 +37,16 @@ export default function ContactSection({ variant = 'brand' }) {
   const [status, setStatus] = useState({ type: 'idle', message: '' });
   const [copied, setCopied] = useState(false);
 
-  const isBrand = variant === 'brand';
-  const activeEmail = isBrand ? brandInfo.links.email : profile.links.email;
-  const endpoint = contactConfig.formspreeEndpoint;
-  const hasFormspree = Boolean(endpoint && !endpoint.includes('[YOUR_FORMSPREE_ID]'));
+  const formspreeEndpoint = contactConfig.formspreeEndpoint;
+  const hasFormspree = Boolean(
+    formspreeEndpoint && !formspreeEndpoint.includes('[YOUR_FORMSPREE_ID]')
+  );
+  const submitEndpoint = hasFormspree
+    ? formspreeEndpoint
+    : `https://formsubmit.co/ajax/${encodeURIComponent(activeEmail)}`;
+
+  const resolvedTopic =
+    form.subject === 'Custom' ? form.customTopic.trim() : form.subject;
 
   const validate = () => {
     const nextErrors = {};
@@ -37,6 +55,9 @@ export default function ContactSection({ variant = 'brand' }) {
     }
     if (!EMAIL_REGEX.test(form.email.trim())) {
       nextErrors.email = 'Please enter a valid email address.';
+    }
+    if (form.subject === 'Custom' && form.customTopic.trim().length < 3) {
+      nextErrors.customTopic = 'Please enter your custom topic (at least 3 characters).';
     }
     if (!form.message.trim() || form.message.trim().length < 10) {
       nextErrors.message = 'Please include a message (at least 10 characters).';
@@ -54,9 +75,10 @@ export default function ContactSection({ variant = 'brand' }) {
   };
 
   const buildMailtoHref = () => {
-    const subj = encodeURIComponent(`[PHYNEX] ${form.subject} — ${form.name.trim()}`);
+    const prefix = isBrand ? 'PHYNEX' : 'Prem M Portfolio';
+    const subj = encodeURIComponent(`[${prefix}] ${resolvedTopic} — ${form.name.trim()}`);
     const body = encodeURIComponent(
-      `Name: ${form.name.trim()}\nEmail: ${form.email.trim()}\n\n${form.message.trim()}`
+      `Name: ${form.name.trim()}\nEmail: ${form.email.trim()}\nTopic: ${resolvedTopic}\n\n${form.message.trim()}`
     );
     return `mailto:${activeEmail}?subject=${subj}&body=${body}`;
   };
@@ -71,46 +93,57 @@ export default function ContactSection({ variant = 'brand' }) {
 
     if (!validate()) return;
 
-    if (!hasFormspree) {
-      setStatus({
-        type: 'fallback',
-        message:
-          'Formspree endpoint is not configured yet (VITE_FORMSPREE_ENDPOINT). Use the button below to send directly via your email app.',
-      });
-      return;
-    }
-
     setStatus({ type: 'submitting', message: '' });
 
     try {
-      const response = await fetch(endpoint, {
+      const payload = hasFormspree
+        ? {
+            name: form.name.trim(),
+            email: form.email.trim(),
+            subject: resolvedTopic,
+            message: form.message.trim(),
+            source: isBrand ? 'phynex.in/' : 'phynex.in/about-me',
+          }
+        : {
+            name: form.name.trim(),
+            email: form.email.trim(),
+            topic: resolvedTopic,
+            message: form.message.trim(),
+            _subject: `[${isBrand ? 'PHYNEX' : 'Prem M'}] ${resolvedTopic}`,
+            _replyto: form.email.trim(),
+            _template: 'table',
+          };
+
+      const response = await fetch(submitEndpoint, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
-        body: JSON.stringify({
-          name: form.name.trim(),
-          email: form.email.trim(),
-          subject: form.subject,
-          message: form.message.trim(),
-          source: isBrand ? 'phynex.in/' : 'phynex.in/about-me',
-        }),
+        body: JSON.stringify(payload),
       });
 
-      if (!response.ok) {
-        throw new Error('Submission failed');
+      const data = await response.json().catch(() => null);
+      if (!response.ok || (data && data.success === 'false')) {
+        throw new Error(data?.message || 'Submission failed');
       }
 
       setStatus({
         type: 'success',
-        message: 'Message sent successfully. I will get back to you soon.',
+        message: `Message sent to ${activeEmail}. I will get back to you soon.`,
       });
-      setForm((prev) => ({ ...prev, name: '', email: '', message: '', website: '' }));
+      setForm((prev) => ({
+        ...prev,
+        name: '',
+        email: '',
+        customTopic: '',
+        message: '',
+        website: '',
+      }));
     } catch {
       setStatus({
         type: 'error',
-        message: `Unable to send through the form right now. Please email ${activeEmail} directly.`,
+        message: `Unable to send automatically right now. You can email ${activeEmail} directly below.`,
       });
     }
   };
@@ -144,8 +177,8 @@ export default function ContactSection({ variant = 'brand' }) {
             }
             subtitle={
               isBrand
-                ? 'Have a mobile app, web platform, or AI product idea? Reach out directly via email or the form below.'
-                : 'Open to full-stack, Android, and AI/ML opportunities, internships, and technical collaborations.'
+                ? `Have a mobile app, web platform, or AI product idea? Send a message directly to ${activeEmail} below.`
+                : `Open to full-stack, Android, and AI/ML opportunities, internships, and technical collaborations via ${activeEmail}.`
             }
           />
         </div>
@@ -327,12 +360,38 @@ export default function ContactSection({ variant = 'brand' }) {
                   onChange={handleChange}
                   className={styles.input}
                 >
-                  <option value="Product / Project Inquiry">Product / Project Inquiry</option>
-                  <option value="Full-Stack / Android Role">Full-Stack / Android Role</option>
-                  <option value="AI / Research Collaboration">AI / Research Collaboration</option>
-                  <option value="General Message">General Message</option>
+                  {TOPIC_OPTIONS.map((topic) => (
+                    <option key={topic} value={topic}>
+                      {topic}
+                    </option>
+                  ))}
                 </select>
               </div>
+
+              {form.subject === 'Custom' && (
+                <div className={styles.field}>
+                  <label htmlFor={`custom-topic-${variant}`} className={styles.label}>
+                    Custom Topic
+                  </label>
+                  <input
+                    id={`custom-topic-${variant}`}
+                    name="customTopic"
+                    type="text"
+                    required
+                    value={form.customTopic}
+                    onChange={handleChange}
+                    placeholder="Enter your custom topic..."
+                    className={`${styles.input} ${errors.customTopic ? styles.inputError : ''}`}
+                    aria-invalid={Boolean(errors.customTopic)}
+                    aria-describedby={errors.customTopic ? `custom-topic-err-${variant}` : undefined}
+                  />
+                  {errors.customTopic && (
+                    <p id={`custom-topic-err-${variant}`} className={styles.errorMsg} role="alert">
+                      {errors.customTopic}
+                    </p>
+                  )}
+                </div>
+              )}
 
               <div className={styles.field}>
                 <label htmlFor={`message-${variant}`} className={styles.label}>
@@ -366,6 +425,9 @@ export default function ContactSection({ variant = 'brand' }) {
                   <Send size={16} aria-hidden="true" />
                   {status.type === 'submitting' ? 'Sending...' : 'Send Message'}
                 </button>
+                <span className={styles.recipientNote}>
+                  Delivers to <code>{activeEmail}</code>
+                </span>
               </div>
 
               <div aria-live="polite" className={styles.statusRegion}>
@@ -373,17 +435,14 @@ export default function ContactSection({ variant = 'brand' }) {
                   <p className={styles.statusSuccess}>{status.message}</p>
                 )}
                 {status.type === 'error' && (
-                  <p className={styles.statusError}>
-                    <AlertCircle size={16} aria-hidden="true" />
-                    <span>{status.message}</span>
-                  </p>
-                )}
-                {status.type === 'fallback' && (
-                  <div className={styles.statusFallback}>
-                    <p>{status.message}</p>
+                  <div className={styles.statusErrorBox}>
+                    <p className={styles.statusError}>
+                      <AlertCircle size={16} aria-hidden="true" />
+                      <span>{status.message}</span>
+                    </p>
                     <a href={buildMailtoHref()} className="btn btn-secondary btn-sm">
                       <Mail size={15} aria-hidden="true" />
-                      Open Email Client with Message
+                      Send via Email App
                     </a>
                   </div>
                 )}

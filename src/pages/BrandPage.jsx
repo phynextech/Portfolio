@@ -40,21 +40,56 @@ export default function BrandPage() {
   useDocumentMeta({
     title: 'PHYNEX — Mobile Apps, Web Platforms & AI Products',
     description:
-      'PHYNEX is a personal tech brand by Prem M building Android apps on Google Play, real-time web platforms, and privacy-first AI products.',
+      'PHYNEX (phynex.in) is a personal tech brand by Prem M building Moon AI, NextLink, Phynex Studio, Krishna Crackers, and 7 Android apps on Google Play.',
+    keywords:
+      'PHYNEX, phynex.in, Prem M, Moon AI, NextLink, Phynex Studio, Krishna Crackers, Devotional Music Apps, Android Developer, Full Stack Developer, AI Engineer',
     canonical: `${brandInfo.domain}/`,
     jsonLd: {
       '@context': 'https://schema.org',
-      '@type': 'Organization',
-      name: 'PHYNEX',
-      url: 'https://phynex.in/',
-      description: brandInfo.description,
-      email: brandInfo.links.email,
-      founder: {
-        '@type': 'Person',
-        name: 'Prem M',
-        url: 'https://phynex.in/about-me',
-        sameAs: [brandInfo.links.linkedin],
-      },
+      '@graph': [
+        {
+          '@type': 'WebSite',
+          '@id': 'https://phynex.in/#website',
+          url: 'https://phynex.in/',
+          name: 'PHYNEX',
+          description: brandInfo.description,
+          publisher: { '@id': 'https://phynex.in/#organization' },
+        },
+        {
+          '@type': 'Organization',
+          '@id': 'https://phynex.in/#organization',
+          name: 'PHYNEX',
+          url: 'https://phynex.in/',
+          logo: 'https://phynex.in/favicon.svg',
+          description: brandInfo.description,
+          email: brandInfo.links.email,
+          sameAs: [brandInfo.links.playStoreDeveloper, brandInfo.links.linkedin],
+          founder: {
+            '@type': 'Person',
+            name: 'Prem M',
+            url: 'https://phynex.in/about-me',
+            sameAs: [brandInfo.links.linkedin],
+          },
+        },
+        {
+          '@type': 'SoftwareApplication',
+          name: 'Moon AI',
+          applicationCategory: 'ProductivityApplication',
+          operatingSystem: 'Web, Android',
+          url: 'https://moonai.phynex.in/',
+          downloadUrl:
+            'https://play.google.com/store/apps/details?id=com.moonai.app&pcampaignid=web_share',
+          author: { '@id': 'https://phynex.in/#organization' },
+        },
+        {
+          '@type': 'WebApplication',
+          name: 'Phynex Studio',
+          applicationCategory: 'MultimediaApplication',
+          operatingSystem: 'Web',
+          url: 'https://studio.phynex.in/',
+          author: { '@id': 'https://phynex.in/#organization' },
+        },
+      ],
     },
   });
 
