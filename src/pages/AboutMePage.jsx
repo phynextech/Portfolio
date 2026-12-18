@@ -3,8 +3,6 @@ import { Link } from 'react-router-dom';
 import {
   ArrowLeft,
   ArrowRight,
-  Award,
-  BadgeCheck,
   Briefcase,
   Cpu,
   Download,
@@ -17,7 +15,6 @@ import {
 import { LinkedInIcon } from '../components/icons/TechIcons';
 import {
   achievements,
-  certifications,
   education,
   experience,
   iotRobotics,
@@ -27,6 +24,7 @@ import {
 import { projects } from '../data/projects';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import SectionHeader from '../components/shared/SectionHeader';
+import CertificationsSection from '../components/shared/CertificationsSection';
 import ContactSection from '../components/shared/ContactSection';
 import styles from './AboutMePage.module.css';
 
@@ -436,45 +434,7 @@ export default function AboutMePage() {
       <hr className="section-divider" />
 
       {/* CERTIFICATIONS */}
-      <section className="section-pad" aria-labelledby="certs-heading">
-        <div className="container">
-          <div className="reveal">
-            <SectionHeader
-              eyebrow="Credentials"
-              title="Certifications"
-              subtitle="Verified credentials across software development, Azure AI &amp; cloud services, cybersecurity, and sustainability."
-            />
-          </div>
-          <h2 id="certs-heading" className="sr-only">
-            Certifications
-          </h2>
-
-          <div className={styles.certsGrid}>
-            {certifications.map((cert) => (
-              <article key={cert.id} className={`surface-card reveal ${styles.certCard}`}>
-                <div className={styles.certHeader}>
-                  <div className={styles.certIcon}>
-                    {cert.id === 'microsoft-applied-skills' ? (
-                      <BadgeCheck size={19} aria-hidden="true" />
-                    ) : (
-                      <Award size={19} aria-hidden="true" />
-                    )}
-                  </div>
-                  <div>
-                    <h3 className={styles.certProvider}>{cert.provider}</h3>
-                    <p className={styles.certCategory}>{cert.category}</p>
-                  </div>
-                </div>
-                <ul className={styles.bulletList}>
-                  {cert.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+      <CertificationsSection />
 
       <hr className="section-divider" />
 

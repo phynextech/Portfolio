@@ -145,45 +145,6 @@ export const achievements = [
   },
 ];
 
-export const certifications = [
-  {
-    id: 'linkedin-learning',
-    provider: 'LinkedIn Learning',
-    category: 'Core Engineering & Domains',
-    items: [
-      'Python',
-      'C Programming',
-      'Java 21',
-      'Machine Learning',
-      'Blockchain',
-      'FinTech',
-      'Healthcare Analytics',
-    ],
-  },
-  {
-    id: 'microsoft-applied-skills',
-    provider: 'Microsoft Applied Skills',
-    category: 'Cloud & Azure AI',
-    items: [
-      'Azure AI Language',
-      'Azure AI Document Intelligence',
-      'Azure Files & Blob Storage',
-      'SQL Server to Azure SQL Migration',
-      'Active Directory Domain Services',
-    ],
-  },
-  {
-    id: 'cyber-python-sustainability',
-    provider: 'Industry Programs',
-    category: 'Security, Python & Sustainability',
-    items: [
-      'SkillUp / Simplilearn — Cyber Security',
-      'Infosys Springboard — Python',
-      '1M1B / IBM SkillsBuild — AI + Sustainability',
-    ],
-  },
-];
-
 export const contactConfig = {
   // Replace with your Formspree form endpoint (e.g., https://formspree.io/f/yourFormId)
   // Or set VITE_FORMSPREE_ENDPOINT in your .env file.

@@ -1,0 +1,252 @@
+// src/data/certificates.js
+// Data-driven certificates & credentials for /about-me#certifications.
+// Note: Offer letters and personal data are intentionally excluded.
+// Replace [CERT_PDF_URL] and [VERIFY_URL] placeholders with your certificate PDF paths (e.g. /certificates/xxx.pdf)
+// or external verification URLs. Never embed PDFs inline; "View certificate" opens a modal or new tab.
+
+export const certificateCategories = [
+  'AI & ML',
+  'Cloud & Azure',
+  'Web & Full-Stack',
+  'Databases',
+  'Cybersecurity',
+  'Programming',
+  'Industry Experience',
+  'Workshops & Hackathons',
+];
+
+export const linkedInLearningSummary = {
+  provider: 'LinkedIn Learning',
+  headline: '2,600+ courses completed',
+  description:
+    'Completed 2,600+ LinkedIn Learning courses across software engineering, cloud, and data. Only tech-relevant credentials are listed individually below.',
+  profileUrl: 'https://www.linkedin.com/in/prem-05m/',
+  profileHandle: 'linkedin.com/in/prem-05m',
+};
+
+export const certificates = [
+  // AI & ML
+  {
+    id: 'azure-ai-language',
+    title: 'Azure AI Language (NLP)',
+    issuer: 'Microsoft Applied Skills',
+    category: 'AI & ML',
+    date: '2025',
+    file: '[CERT_PDF_URL]',
+    thumbnail: '/certificates/thumbs/azure-ai-language.webp',
+    featured: true,
+    verifyUrl: '[VERIFY_URL]',
+  },
+  {
+    id: 'linkedin-ml-essentials',
+    title: 'Machine Learning Essentials',
+    issuer: 'LinkedIn Learning',
+    category: 'AI & ML',
+    date: '2025',
+    file: '[CERT_PDF_URL]',
+    thumbnail: '/certificates/thumbs/linkedin-ml-essentials.webp',
+    featured: true,
+    verifyUrl: '[VERIFY_URL]',
+  },
+  {
+    id: 'ibm-ai-sustainability-ai',
+    title: 'AI + Sustainability Virtual Internship',
+    issuer: '1M1B · IBM SkillsBuild',
+    category: 'AI & ML',
+    date: 'May 2026',
+    file: '[CERT_PDF_URL]',
+    thumbnail: '/certificates/thumbs/ibm-ai-sustainability.webp',
+    featured: true,
+    verifyUrl: '[VERIFY_URL]',
+  },
+  {
+    id: 'azure-ai-doc-intel',
+    title: 'Azure AI Document Intelligence',
+    issuer: 'Microsoft Applied Skills',
+    category: 'AI & ML',
+    date: '2025',
+    file: '[CERT_PDF_URL]',
+    thumbnail: '/certificates/thumbs/azure-ai-doc-intel.webp',
+    featured: false,
+    verifyUrl: '[VERIFY_URL]',
+  },
+
+  // Cloud & Azure
+  {
+    id: 'azure-files-blob',
+    title: 'Azure Files & Blob Storage',
+    issuer: 'Microsoft Applied Skills',
+    category: 'Cloud & Azure',
+    date: '2025',
+    file: '[CERT_PDF_URL]',
+    thumbnail: '/certificates/thumbs/azure-files-blob.webp',
+    featured: true,
+    verifyUrl: '[VERIFY_URL]',
+  },
+  {
+    id: 'azure-adds',
+    title: 'Active Directory Domain Services',
+    issuer: 'Microsoft Applied Skills',
+    category: 'Cloud & Azure',
+    date: '2025',
+    file: '[CERT_PDF_URL]',
+    thumbnail: '/certificates/thumbs/azure-adds.webp',
+    featured: false,
+    verifyUrl: '[VERIFY_URL]',
+  },
+  {
+    id: 'linkedin-blockchain',
+    title: 'Blockchain Technology',
+    issuer: 'LinkedIn Learning',
+    category: 'Cloud & Azure',
+    date: '2025',
+    file: '[CERT_PDF_URL]',
+    thumbnail: '/certificates/thumbs/linkedin-blockchain.webp',
+    featured: false,
+    verifyUrl: '[VERIFY_URL]',
+  },
+
+  // Web & Full-Stack
+  {
+    id: 'codtech-fullstack-web',
+    title: 'Full Stack Development Completion',
+    issuer: 'Codtech IT Solutions',
+    category: 'Web & Full-Stack',
+    date: 'Jul 2025 – Jan 2026',
+    file: '[CERT_PDF_URL]',
+    thumbnail: '/certificates/thumbs/codtech-fullstack.webp',
+    featured: true,
+    verifyUrl: '[VERIFY_URL]',
+  },
+
+  // Databases
+  {
+    id: 'azure-sql-migration',
+    title: 'SQL Server to Azure SQL Migration',
+    issuer: 'Microsoft Applied Skills',
+    category: 'Databases',
+    date: '2025',
+    file: '[CERT_PDF_URL]',
+    thumbnail: '/certificates/thumbs/azure-sql-migration.webp',
+    featured: true,
+    verifyUrl: '[VERIFY_URL]',
+  },
+
+  // Cybersecurity
+  {
+    id: 'skillup-cybersecurity',
+    title: 'Cyber Security Practical Tasks',
+    issuer: 'SkillUp · Simplilearn',
+    category: 'Cybersecurity',
+    date: '2025',
+    file: '[CERT_PDF_URL]',
+    thumbnail: '/certificates/thumbs/skillup-cybersecurity.webp',
+    featured: true,
+    verifyUrl: '[VERIFY_URL]',
+  },
+
+  // Programming
+  {
+    id: 'linkedin-python-devs',
+    title: 'Python for Developers',
+    issuer: 'LinkedIn Learning',
+    category: 'Programming',
+    date: '2025',
+    file: '[CERT_PDF_URL]',
+    thumbnail: '/certificates/thumbs/linkedin-python-devs.webp',
+    featured: true,
+    verifyUrl: '[VERIFY_URL]',
+  },
+  {
+    id: 'linkedin-java-21',
+    title: 'Java 21 Fundamentals',
+    issuer: 'LinkedIn Learning',
+    category: 'Programming',
+    date: '2025',
+    file: '[CERT_PDF_URL]',
+    thumbnail: '/certificates/thumbs/linkedin-java-21.webp',
+    featured: true,
+    verifyUrl: '[VERIFY_URL]',
+  },
+  {
+    id: 'linkedin-c-prog',
+    title: 'C Programming',
+    issuer: 'LinkedIn Learning',
+    category: 'Programming',
+    date: '2025',
+    file: '[CERT_PDF_URL]',
+    thumbnail: '/certificates/thumbs/linkedin-c-prog.webp',
+    featured: false,
+    verifyUrl: '[VERIFY_URL]',
+  },
+  {
+    id: 'infosys-python-basics',
+    title: 'Basics of Python',
+    issuer: 'Infosys Springboard',
+    category: 'Programming',
+    date: 'Sep 2024',
+    file: '[CERT_PDF_URL]',
+    thumbnail: '/certificates/thumbs/infosys-python-basics.webp',
+    featured: false,
+    verifyUrl: '[VERIFY_URL]',
+  },
+
+  // Industry Experience (Completion Certificates only — no offer letters)
+  {
+    id: 'codtech-internship-exp',
+    title: 'Full Stack Development Online Internship',
+    issuer: 'Codtech IT Solutions',
+    category: 'Industry Experience',
+    date: 'Jul 2025 – Jan 2026',
+    file: '[CERT_PDF_URL]',
+    thumbnail: '/certificates/thumbs/codtech-fullstack.webp',
+    featured: true,
+    verifyUrl: '[VERIFY_URL]',
+  },
+  {
+    id: 'ibm-1m1b-exp',
+    title: 'AI + Sustainability Virtual Internship',
+    issuer: '1M1B via IBM SkillsBuild',
+    category: 'Industry Experience',
+    date: 'May 2026',
+    file: '[CERT_PDF_URL]',
+    thumbnail: '/certificates/thumbs/ibm-ai-sustainability.webp',
+    featured: true,
+    verifyUrl: '[VERIFY_URL]',
+  },
+
+  // Workshops & Hackathons
+  {
+    id: 'mailam-24h-hackathon',
+    title: '24-Hour Hackathon — PrepNPlay',
+    issuer: 'Mailam Engineering College',
+    category: 'Workshops & Hackathons',
+    date: '2025',
+    file: '[CERT_PDF_URL]',
+    thumbnail: '/certificates/thumbs/mailam-hackathon.webp',
+    featured: true,
+    verifyUrl: '[VERIFY_URL]',
+  },
+  {
+    id: 'intercollege-coding-2nd',
+    title: 'Inter-College Coding Competition (2nd Place)',
+    issuer: 'CIT Chennai, Dhanalakshmi College & SRM',
+    category: 'Workshops & Hackathons',
+    date: '2024 – 2025',
+    file: '[CERT_PDF_URL]',
+    thumbnail: '/certificates/thumbs/intercollege-coding.webp',
+    featured: true,
+    verifyUrl: '[VERIFY_URL]',
+  },
+  {
+    id: 'xcone-hackathon-2024',
+    title: 'X-Cone Hackathon 2024',
+    issuer: 'Technical Innovation Event',
+    category: 'Workshops & Hackathons',
+    date: '2024',
+    file: '[CERT_PDF_URL]',
+    thumbnail: '/certificates/thumbs/xcone-hackathon.webp',
+    featured: false,
+    verifyUrl: '[VERIFY_URL]',
+  },
+];

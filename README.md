@@ -84,4 +84,4 @@ npm run build     # Build dist/ + static /about-me/index.html & 404.html
 npm run preview   # Preview production build on http://localhost:4173/
 ```
 
-Content is centralized in [`src/data/projects.js`](src/data/projects.js) and [`src/data/profile.js`](src/data/profile.js). Ready for deployment on **Vercel** (`vercel.json`), **Netlify** (`public/_redirects`), or **GitHub Pages** (`.github/workflows/deploy.yml`).
+Content is centralized in [`src/data/projects.js`](src/data/projects.js), [`src/data/profile.js`](src/data/profile.js), and [`src/data/certificates.js`](src/data/certificates.js) (with lazy-loaded WebP thumbnails in `public/certificates/thumbs/`). Ready for deployment on **Vercel** (`vercel.json`), **Netlify** (`public/_redirects`), or **GitHub Pages** (`.github/workflows/deploy.yml`).
